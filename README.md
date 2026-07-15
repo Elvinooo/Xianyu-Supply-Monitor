@@ -32,7 +32,7 @@
 
 ## 截图
 
-> TODO：发布到 GitHub 前可以在这里放软件截图，例如 `docs/screenshot.png`。
+![闲鱼货源监控软件截图](./docs/screenshot.png)
 
 ## 快速开始
 
