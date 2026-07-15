@@ -1,0 +1,45 @@
+{
+  "name": "xianyu-supply-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "闲鱼新上架货源监控桌面软件",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "keywords": [
+    "xianyu",
+    "goofish",
+    "monitor",
+    "electron"
+  ],
+  "author": "xianyu-supply-monitor contributors",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^43.1.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.github.xianyu-supply-monitor.app",
+    "productName": "闲鱼货源监控",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

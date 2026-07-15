@@ -1,0 +1,40 @@
+name: Bug 反馈
+description: 报告软件运行、监控、推送或界面问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请描述你遇到的问题。
+      placeholder: 例如：钉钉推送失败，日志显示 xxx。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开软件
+        2. 设置关键词
+        3. 点击开始监控
+        4. 出现错误
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      placeholder: 你原本期待发生什么？
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 请隐藏 token、Cookie、手机号等敏感信息。
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: 系统环境
+      placeholder: Windows 11 / Node 版本 / 软件版本

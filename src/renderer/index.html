@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>闲鱼货源监控</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Xianyu Supply Monitor</p>
+          <h1>闲鱼新上架货源监控</h1>
+          <p class="muted">设置关键词，软件会轮询闲鱼搜索页；首次扫描建立基线，后续只提醒新出现的商品。</p>
+        </div>
+        <div class="status-card" id="statusCard">
+          <span class="dot stopped" id="statusDot"></span>
+          <div>
+            <strong id="statusTitle">已停止</strong>
+            <p id="statusText">等待开始监控</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <form class="panel" id="configForm">
+          <h2>监控配置</h2>
+
+          <label>
+            关键词（每行一个）
+            <textarea id="keywordsText" placeholder="例如：&#10;iPhone 15 Pro&#10;索尼 A7C2&#10;露营车"></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              轮询间隔（秒）
+              <input id="intervalSec" type="number" min="15" step="5" value="60" />
+            </label>
+            <label>
+              推送方式
+              <select id="webhookMode">
+                <option value="json">通用 JSON Webhook</option>
+                <option value="bark">Bark</option>
+                <option value="serverchan">Server 酱</option>
+                <option value="xxtui">息知/XXTui</option>
+                <option value="telegram">Telegram</option>
+                <option value="dingtalk">钉钉机器人</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            推送地址 / 参数（可选）
+            <input id="webhookUrl" placeholder="只用本机桌面通知可留空；TG 可填 botToken#chatId" />
+          </label>
+
+          <div class="checks">
+            <label><input id="browserNotify" type="checkbox" checked /> 开启桌面通知</label>
+            <label><input id="notifyOnFirstRun" type="checkbox" /> 首次扫描也推送</label>
+            <label><input id="keepMonitorVisible" type="checkbox" /> 监控时显示闲鱼窗口</label>
+          </div>
+
+          <details class="filters" open>
+            <summary>筛选条件</summary>
+            <div class="row">
+              <label>
+                最低价格
+                <input id="minPrice" type="number" min="0" step="1" placeholder="不限" />
+              </label>
+              <label>
+                最高价格
+                <input id="maxPrice" type="number" min="0" step="1" placeholder="不限" />
+              </label>
+            </div>
+            <label>
+              必须包含（标题/文本，逗号或换行分隔）
+              <input id="includeText" placeholder="例如：国行, 全新" />
+            </label>
+            <label>
+              排除词（标题/文本，逗号或换行分隔）
+              <input id="excludeText" placeholder="例如：维修, 换屏, 仅展示" />
+            </label>
+            <div class="row">
+              <label>
+                地区包含
+                <input id="includeArea" placeholder="例如：上海, 杭州" />
+              </label>
+              <label>
+                地区排除
+                <input id="excludeArea" placeholder="例如：海外" />
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button type="button" id="saveBtn" class="secondary">保存配置</button>
+            <button type="button" id="loginBtn" class="secondary">打开闲鱼登录窗口</button>
+            <button type="button" id="startBtn" class="primary">开始监控</button>
+            <button type="button" id="stopBtn" class="danger">停止</button>
+          </div>
+
+          <div class="actions sub-actions">
+            <button type="button" id="testBtn" class="secondary">测试通知</button>
+            <button type="button" id="showMonitorBtn" class="secondary">显示监控窗口</button>
+            <button type="button" id="clearSeenBtn" class="secondary">清空去重记录</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <h2>运行日志</h2>
+          <div class="log" id="log"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

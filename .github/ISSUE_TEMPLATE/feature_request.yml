@@ -1,0 +1,23 @@
+name: 功能建议
+description: 提出新功能、筛选条件、推送渠道或体验优化建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你的需求
+      description: 你希望解决什么问题？
+      placeholder: 例如：希望增加企业微信机器人推送。
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望方案
+      description: 你希望软件怎么实现？
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 其他方案
+      description: 有没有你已经尝试过的替代方案？
